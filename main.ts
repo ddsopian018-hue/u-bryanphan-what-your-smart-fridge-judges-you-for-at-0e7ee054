@@ -1,10 +1,12 @@
-import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+/* Incident log from the appliance's point of view. */
+/* The joke: the fridge records the cheese raid, then the hopeful reopen. */
+/* Written as a timestamped log line so the judgment feels automatic. */
+const fs = require("fs");
+const path = require("path");
 
-/* Changed hinge v2: fake incident-log voice, punchline last. */
-const entry =
+const verdict =
   "2:13 AM log: visit #9, shredded cheese by the handful, door closed — then reopened 40 seconds later in case I'd stocked a better life.";
 
-const outputDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
-mkdirSync(outputDir, { recursive: true });
-writeFileSync(join(outputDir, "entry.txt"), entry + "\n", "utf8");
+const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+fs.mkdirSync(outDir, { recursive: true });
+fs.writeFileSync(path.join(outDir, "entry.txt"), verdict + "\n", "utf8");
