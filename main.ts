@@ -1,9 +1,9 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-/* One sentence, punchline last: the leftovers owe him rent. */
+/* Changed hinge v2: fake incident-log voice, punchline last. */
 const entry =
-  "Family: fourth opening at 2 AM, and he's back in my cold glow wearing just one sock, sighing at the leftovers like they owe him rent.";
+  "2:13 AM log: visit #9, shredded cheese by the handful, door closed — then reopened 40 seconds later in case I'd stocked a better life.";
 
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 mkdirSync(outputDir, { recursive: true });
